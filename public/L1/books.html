@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <title>
             Book list
         </title>
+        <link rel="stylesheet" href="style.css">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
         <header>
@@ -24,15 +27,19 @@
                 </ul>
             </nav>
         </header>
-        <h1>
-            These are some books
-        </h1>
         <main>
             <section>
-                <ul>
-                    <li><a href="cars.html">Cars</a> by <a href="empty.html">John Doe</a></li>
-                    <li><a href="empty.html">Just a book</a> by <a href="empty.html">Just an author</a></li>
-                </ul>
+                <h1>
+                    These are some books
+                </h1>
+                <!-- <ol> reversed -->
+                    <!-- Adjuk meg (kontextussal megadott szelektort használva) egy section elemben elhelyezkedő ol elem -->
+<!-- stílusát (típus: római számok jelenjenek meg a sor elején, csökkenő sorrendben). -->
+                <ol>
+                    <!-- Definiáljunk két különböző link típust, mely(ek)nek más és más a színe, szövegdíszítése ha rámegyünk az egérrel, ha aktív, ha már meglátogattuk. -->
+                    <li><a class="link1" href="cars.html">Cars</a> by <a class="link2" href="empty.html">John Doe</a></li>
+                    <li><a class="link1" href="empty.html">Just a book</a> by <a class="link2" href="empty.html">Just an author</a></li>
+                </ol>
             </section>
         </main>
     </body>

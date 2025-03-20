@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <title>Books</title>
+        <link rel="stylesheet" href="style.css">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
         <header>
@@ -23,16 +26,63 @@
             </nav>
         </header>
 
+        <!-- Definiáljunk egy olyan div stílust, mely be van keretezve szimpla vonallal. A szöveg legyen a keret
+közepén (a behúzás–padding–minden irányban ugyanannyi). A keret két szélső része ne látszodjon. -->
         <div>
-            <h1>Hello there! Welcome to my page!</h1>
-            <h2>About this page</h2>
-            <p>This is my web homework where you will see examples for html and css use cases.</p>
+            <!-- Elemtípusra vonatkozó szelektorok (osztály/ID nélkül) segítségével oldjuk meg, hogy a főcím (h1) és alcím (h2) színe, háttérszíne s szövegdíszítése legyen egyforma. -->
+            <h1>Hello there!</h1>
+            <h2>Welcome to my page!</h2>
+            <!-- Általános stílusosztály (osztály, mely nincs ráhúzva egy elemtípusra) segítségével oldjuk meg, hogy -->
+<!-- különböző HTML elemek stílusa (szín, betűtípus-család, betű vastagsága, szöveg díszítése) ugyanaz -->
+<!-- legyen. Alkalmazzuk ugyanazt a stílusosztályt az em és h3 elemekre. -->
+            <h3 class="important_text">About this page</h3>
+            <p>This is my web <em class="important_text">homework</em> where you will see examples for html and css use cases.</p>
         </div>
+
+        <!-- Flexbox segítségével készítünk egy kártyás nézetet, ahol egy kártya tartalmaz egy fix méretű képet,
+        szöveget s linket. Helyezzünk ilyen több kártyát egymás mellé. -->
+        <!-- • Ha az oldalt kicsinyítjük, a kártyák automatikusan rendeződjenek újra, hogy csak annyi látszodjon,
+amennyi belefér a képernyő szélességébe. -->
+        <section id="card_section">
+            <h3>Card Section</h3>
+            <div class="card">
+                <img src="assets/carbackground.jpg" alt="Car image" class="card_image">
+                <p>This is some text</p>
+                <a href="www.google.com">Just a link</a>
+            </div>
+            <div class="card">
+                <img src="assets/carbackground.jpg" alt="Car image" class="card_image">
+                <p>This is some text</p>
+                <a href="www.google.com">Just a link</a>
+            </div>
+            <div class="card">
+                <img src="assets/carbackground.jpg" alt="Car image" class="card_image">
+                <p>This is some text</p>
+                <a href="www.google.com">Just a link</a>
+            </div>
+            <div class="card">
+                <img src="assets/carbackground.jpg" alt="Car image" class="card_image">
+                <p>This is some text</p>
+                <a href="www.google.com">Just a link</a>
+            </div>
+            <div class="card">
+                <img src="assets/carbackground.jpg" alt="Car image" class="card_image">
+                <p>This is some text</p>
+                <a href="www.google.com">Just a link</a>
+            </div>
+            <div class="card">
+                <img src="assets/carbackground.jpg" alt="Car image" class="card_image">
+                <p>This is some text</p>
+                <a href="www.google.com">Just a link</a>
+            </div>
+        </section>
     
         <footer>
-            Author: Nagy Samuel<br>
-            Group: 523/2<br>
-            ID: nsim2380
+            <div>
+                <h3 class="important_text">Author: Nagy Samuel</h3>
+                Group: 523/2<br>
+                ID: <em class="important_text">nsim2380</em>
+            </div>
         </footer>
     </body>
 </html>
