@@ -31,12 +31,15 @@
                 <!-- • Definiáljuk a táblázat esetén két különböző cella-stílust, melyben a szöveg igazítása más és más (az
 első oszlopban az első, a többiben a második legyen érvényes). -->
                 <table>
-                    <tr>
-                        <th class="cell1">First Name</th>
-                        <th>Last Name</th>
-                        <th>Birth Year</th>
-                        <th>Number of Publications</th>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th class="cell1" scope="row">First Name</th>
+                            <th scope="row">Last Name</th>
+                            <th scope="row">Birth Year</th>
+                            <th scope="row">Number of Publications</th>
+                        </tr>
+                    </thead>
+                    <tbody>
                     <tr>
                         <td class="cell1">John</td>
                         <td>Doe</td>
@@ -61,6 +64,7 @@ első oszlopban az első, a többiben a második legyen érvényes). -->
                         <td>1979</td>
                         <td>7</td>
                     </tr>
+                    </tbody>
                 </table>
         </main>
     </body>
