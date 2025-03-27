@@ -1,0 +1,154 @@
+/* • A HTML törzsének állítsunk be fix háttérképet (ne gördüljön a szöveggel), mely az x és y tengely mentén egyaránt ismétlődik. (Lehetőleg ne legyen túl sötét a kép.) */
+body {
+    background-image: url("assets/background.jpg");
+    background-repeat: repeat;
+}
+
+/* • Elemtípusra vonatkozó szelektorok (osztály/ID nélkül) segítségével oldjuk meg, hogy a főcím (h1) és */
+/* alcím (h2) színe, háttérszíne s szövegdíszítése legyen egyforma. */
+h1, h2 {
+    text-decoration: none;
+    color: blueviolet;
+    background-color: blanchedalmond;
+}
+
+p {
+    margin: 10px;
+    padding: 5px;
+}
+/* Definiáljunk (és használjunk a HTML oldalon) két különböző stílusú paragrafust (p). Használjunk */
+/* olyan szelektort, ami az elemtípus és az osztályra is megkötést tesz. */
+p.story {
+    font-style: italic;
+    color: darkblue;
+}
+
+p.copyright {
+    font-style: normal;
+    color: rgb(114, 93, 10);
+    background-color: lightyellow;
+}
+
+/* Általános stílusosztály (osztály, mely nincs ráhúzva egy elemtípusra) segítségével oldjuk meg, hogy */
+/* különböző HTML elemek stílusa (szín, betűtípus-család, betű vastagsága, szöveg díszítése) ugyanaz */
+/* legyen. Alkalmazzuk ugyanazt a stílusosztályt az em és h3 elemekre. */
+.important_text {
+    font-weight: 200;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: larger;
+    text-decoration: underline;
+}
+
+/* Adjuk meg (kontextussal megadott szelektort használva) egy section elemben elhelyezkedő ol elem */
+/* stílusát (típus: római számok jelenjenek meg a sor elején, csökkenő sorrendben). */
+section > ol {
+    list-style-type: upper-roman;
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+/* Definiáljunk két különböző link típust, mely(ek)nek más és más a színe, szövegdíszítése ha rámegyünk az egérrel, ha aktív, ha már meglátogattuk. */
+a.link1:link {
+    color: blueviolet;
+    text-decoration: none;
+}
+
+a.link1:visited {
+    text-decoration: line-through;
+    color:chocolate;
+}
+
+a.link1:active {
+    text-decoration: underline;
+    color: red;
+}
+
+a.link1:hover {
+    text-decoration: wavy underline;
+    color: greenyellow;
+}
+
+
+
+.link2 {
+    color: blue;
+    text-decoration: none;
+}
+
+.link2:visited {
+    text-decoration: dashed;
+    color: red;
+}
+
+.link2:hover {
+    text-decoration: line-through;
+    color: rgb(34, 255, 0);
+}
+
+.link2:active {
+    text-decoration: overline;
+    color: black;
+}
+
+
+/* Definiáljunk egy olyan div stílust, mely be van keretezve szimpla vonallal. A szöveg legyen a keret
+közepén (a behúzás–padding–minden irányban ugyanannyi). A keret két szélső része ne látszodjon. */
+div {
+    border: 2px solid black;
+    border-left: none;
+    border-right: none;
+    padding: 20px;
+    text-align: center;
+    margin: 25px;
+}
+
+/* • Definiáljuk a táblázat esetén két különböző cella-stílust, melyben a szöveg igazítása más és más (az */
+/* első oszlopban az első, a többiben a második legyen érvényes). */
+.cell1 {
+    text-align: left;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th {
+    border: 2px solid black;
+    padding: 3px;
+    text-align: right;
+}
+
+td {
+    padding: 2px;
+    border: 1px solid black;
+    text-align: right;
+}
+
+/* Flexbox segítségével készítünk egy kártyás nézetet, ahol egy kártya tartalmaz egy fix méretű képet,
+szöveget s linket. Helyezzünk ilyen több kártyát egymás mellé. */
+/* • Ha az oldalt kicsinyítjük, a kártyák automatikusan rendeződjenek újra, hogy csak annyi látszodjon,
+amennyi belefér a képernyő szélességébe. */
+#card_section {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    width: 90%;
+    margin: 0 auto; 
+}
+
+.card {
+    margin: 10px;
+    padding: 20px;
+    border: none;
+    background-color: chocolate;
+    width: 200px;
+    height: 300px;
+    border-radius: 10px;
+}
+
+.card_image {
+    width:  100px;
+    height: 100px;
+}
