@@ -24,13 +24,11 @@ function drawGame() {
   if (imageVisible) {
     context.drawImage(image, imageCoordinates.x, imageCoordinates.y);
   }
-
   if (gameOn) {
     context.fillStyle = 'black';
     context.font = '20px Trebuchet MS';
     context.textAlign = 'right';
     context.fillText(`Pontszám: ${score}`, canvas.width - 25, 25);
-
     context.textAlign = 'center';
     context.fillText(`Kör: ${currentRound}/${totalRounds}`, canvas.width / 2, 25);
   } else {
@@ -49,10 +47,10 @@ function drawDistanceScore(x, y, distance, distanceScore) {
   distanceScoreInfo.textContent = `Távolság: ${distance}, Pont: ${distanceScore}`;
   document.body.appendChild(distanceScoreInfo);
   setTimeout(() => {
-    distanceScoreInfo.style.transition = 'opacity 0.3s';
+    distanceScoreInfo.style.transition = 'opacity 0.4s';
     distanceScoreInfo.style.opacity = '0';
-    setTimeout(() => distanceScoreInfo.remove(), 300);
-  }, 700);
+    setTimeout(() => distanceScoreInfo.remove(), 400);
+  }, 600);
 }
 
 function endGame() {
@@ -68,13 +66,11 @@ function playRound() {
   }
   currentRound++;
   drawGame();
-
   imageVisible = true;
   imageCoordinates = {
     x: Math.random() * (canvas.width - imageSize),
     y: Math.random() * (canvas.width - imageSize),
   };
-
   drawGame();
   const timeOn = parseInt(levelSelector.value, 10);
   setTimeout(() => {
@@ -99,16 +95,13 @@ canvas.addEventListener('click', (e) => {
   const bounds = canvas.getBoundingClientRect();
   const x = e.clientX - bounds.left;
   const y = e.clientY - bounds.top;
-  console.log(x, y);
   const imgX = imageCoordinates.x + imageSize / 2;
   const imgY = imageCoordinates.y + imageSize / 2;
-
   const distance = Math.sqrt((x - imgX) * (x - imgX) + (y - imgY) * (y - imgY));
   const distanceScore = Math.max(0, Math.floor(200 - distance));
   score += distanceScore;
-
   drawDistanceScore(x, y, distance.toFixed(2), distanceScore);
-  setTimeout(playRound, 500);
+  setTimeout(playRound, 1000);
 });
 
 startButton.addEventListener('click', startGame);
