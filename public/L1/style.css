@@ -104,10 +104,6 @@ div {
 
 /* • Definiáljuk a táblázat esetén két különböző cella-stílust, melyben a szöveg igazítása más és más (az */
 /* első oszlopban az első, a többiben a második legyen érvényes). */
-.cell1 {
-    text-align: left;
-}
-
 table {
     border-collapse: collapse;
 }
@@ -122,6 +118,11 @@ td {
     padding: 2px;
     border: 1px solid black;
     text-align: right;
+}
+
+tr td:first-child,
+tr th:first-child {
+    text-align: left;
 }
 
 /* Flexbox segítségével készítünk egy kártyás nézetet, ahol egy kártya tartalmaz egy fix méretű képet,
