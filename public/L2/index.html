@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Hol a kép?</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='style.css'>
+</head>
+<body>
+    <header>
+        <h1>Hol a kép?</h1>
+    </header>
+    <div id="game">
+        <div id="controls">
+            <div id="settings">
+                <label for="level">
+                    Nehézségi szint
+                </label>
+                <select name="level" id="level">
+                    <option value="500">Könnyű(0.5s)</option>
+                    <option value="250">Közepes(0.25s)</option>
+                    <option value="100">Nehéz(0.1s)</option>
+                    <option value="20">Lehetetlen(0.02s)</option>
+                </select>
+                <br>
+                <label for="rounds">
+                    Fordulók száma
+                </label>
+                <input type="number" max="10" id="rounds" name="rounds" value="5">
+            </div>
+            <button id="start_game">Játék indítása</button>
+        </div>
+        <canvas id="game_canvas" width="500" height="500"></canvas>
+    </div>
+    <script src='index.js'></script>
+</body>
+</html>
