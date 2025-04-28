@@ -280,3 +280,9 @@ fabric.properties
 *.code-workspace
 Thumbs.db
 .DS_Store
+
+# uploaded files
+uploads/
+
+# data files
+data/

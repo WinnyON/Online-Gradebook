@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Online GradeBook</title>
+  <link rel="stylesheet" type="text/css" media="screen" href="styles/style.css">
+</head>
+
+<body>
+  <nav id="navbar">
+    <ul id="menu">
+      <li>
+        <a href="#">New Subject</a>
+      </li>
+      <li>
+        <a href="newProblem.html">New Problem</a>
+      </li>
+      <li>
+        <a href="deleteSubject.html">Delete Subject</a>
+      </li>
+    </ul>
+  </nav>
+  <h1>Create a new subject</h1>
+  <form id="create_subject_form">
+    <div class="form_group">
+        <label for="subject_code">Subject code:</label>
+        <input type="text" id="subject_code" name="subject_code" required>
+    </div>
+    <div class="form_group">
+        <label for="subject_description">Subject description:</label>
+        <textarea id="subject_description" name="subject_description" rows="4" required></textarea>
+    </div>
+    <button type="submit">Create Subject</button>
+</form>
+<script src="scripts/newSubject.js"></script>
+</body>
+
+</html>

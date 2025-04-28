@@ -1,0 +1,6 @@
+{
+    "watch": ["src/app.js"],
+    "ignore": ["data/*", "uploads/*"],
+    "delay": "1000",
+    "ext": "js,json"
+}
