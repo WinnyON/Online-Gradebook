@@ -23,6 +23,7 @@ document.getElementById('delete_subject_form').addEventListener('submit', (e) =>
     .then((resp) => {
       if (resp.ok) {
         alert('Subject deleted successfully!');
+        document.getElementById('delete_subject_form').reset();
       }
       return resp.json();
     })

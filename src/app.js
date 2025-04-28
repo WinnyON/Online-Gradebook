@@ -10,24 +10,6 @@ const app = express();
 const uploadDir = './uploads';
 if (!existsSync('uploads')) mkdirSync('uploads');
 
-// const multerUpload = multer({
-//   dest: uploadDir,
-//   limits: {
-//     fileSize: 2 * 1024 * 1024,
-//   },
-//   fileFilter: (req, file, cb) => {
-//     const ext = path.extname(file.originalname);
-//     if (ext !== '.pdf') {
-//       return cb(new Error('Only PDF files are allowed!'), false);
-//     }
-//     return cb(null, true);
-//   },
-//   filename: (req, file, cb) => {
-//     const randomName = crypto.randomBytes(16).toString('hex');
-//     return cb(null, `${randomName}.pdf`);
-//   },
-// });
-
 const multerStorage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, uploadDir);
@@ -113,14 +95,11 @@ function deleteSubjectByCode(subjects, subjectCode) {
 }
 
 app.use(cors());
-// app.options('*', cors());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('./public'));
 
-// Create a new subject
 app.post('/api/subjects', (req, res) => {
-  console.log(req.body);
   const code = req.body.code;
   const description = req.body.description;
   const subjects = loadSubjects();
@@ -135,26 +114,24 @@ app.post('/api/subjects', (req, res) => {
   };
   subjects.push(newSubject);
   saveSubjects(subjects);
-  console.log('New subject created');
+  console.log(`New subject created: ${code}`);
   return res.status(201).json({});
 });
 
 app.post('/api/delete_subject', (req, res) => {
   const code = req.body.code;
-  console.log(code);
   let subjects = loadSubjects();
-  console.log(subjects);
   if (subjects.some((subject) => subject.code === code)) {
     subjects = deleteSubjectByCode(subjects, code);
     saveSubjects(subjects);
   } else {
     return res.status(404).json({ error: 'Subject with this code does not exists' });
   }
-  console.log('Subject deleted');
+  console.log(`Subject deleted: ${code}`);
   return res.status(200).json({});
 });
 
-app.post('/api/problems', multerUpload.single('problemDescription'), (req, resp) => {
+app.post('/api/problems', multerUpload.single('problemDescription'), (req, res) => {
   const code = req.body.code;
   const problemShortDescription = req.body.problemShortDescription;
   const problemDeadline = req.body.deadline;
@@ -170,11 +147,11 @@ app.post('/api/problems', multerUpload.single('problemDescription'), (req, resp)
     };
     problems.push(newProblem);
     saveProblems(problems);
-    console.log('New problem created!');
+    console.log(`New problem created for "${code}" subject`);
   } else {
-    return resp.status(404).json({ error: 'Subject with this code does not exists' });
+    return res.status(404).json({ error: 'Subject with this code does not exists' });
   }
-  return resp.status(200).json({});
+  return res.status(200).json({});
 });
 
 app.use((err, req, res, next) => {

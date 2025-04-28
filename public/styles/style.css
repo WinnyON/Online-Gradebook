@@ -20,12 +20,12 @@ input[type="text"], textarea, input[type="date"], input[type="file"] {
 }
 
 button {
+    cursor: pointer;
     background-color: #2023d0;
     color: white;
     padding: 10px 15px;
     border: none;
     border-radius: 4px;
-    cursor: pointer;
 }
 button:hover {
     background-color: #4244d7;

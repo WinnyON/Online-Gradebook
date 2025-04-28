@@ -25,6 +25,7 @@ document.getElementById('create_problem_form').addEventListener('submit', async 
   const url = 'http://127.0.0.1:8080/api/problems';
 
   try {
+    console.log(data);
     const resp = await fetch(url, {
       method: 'POST',
       body: data,
@@ -32,6 +33,7 @@ document.getElementById('create_problem_form').addEventListener('submit', async 
     const data2 = await resp.json();
     if (resp.ok) {
       alert('Problem added successfully!');
+      document.getElementById('create_problem_form').reset();
     }
     if (data2.error) {
       alert(data2.error);

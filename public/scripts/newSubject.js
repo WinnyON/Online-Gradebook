@@ -3,7 +3,7 @@ document.getElementById('create_subject_form').addEventListener('submit', (e) =>
   const subjectCode = document.getElementById('subject_code').value;
   const subjectDescription = document.getElementById('subject_description').value;
 
-  if (subjectCode === '' || subjectDescription === '') {
+  if (!subjectCode || !subjectDescription) {
     alert('The subject code and description cannot be empty!');
     return;
   }
@@ -25,6 +25,7 @@ document.getElementById('create_subject_form').addEventListener('submit', (e) =>
     .then((resp) => {
       if (resp.ok) {
         alert('Subject created successfully!');
+        document.getElementById('create_subject_form').reset();
       }
       return resp.json();
     })
