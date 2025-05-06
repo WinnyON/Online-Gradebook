@@ -102,6 +102,9 @@ app.use(express.static('./public'));
 app.post('/api/subjects', (req, res) => {
   const code = req.body.code;
   const description = req.body.description;
+  if (!code || !description) {
+    return res.status(400).json({ error: 'Incorrect request data' });
+  }
   const subjects = loadSubjects();
 
   if (subjects.some((subject) => subject.code === code)) {
@@ -136,6 +139,9 @@ app.post('/api/problems', multerUpload.single('problemDescription'), (req, res) 
   const problemShortDescription = req.body.problemShortDescription;
   const problemDeadline = req.body.deadline;
   const fileHandler = req.file;
+  if (!code || !problemDeadline || !problemShortDescription || !fileHandler) {
+    return res.status(404).json({ error: 'Incorrect request data' });
+  }
   const subjects = loadSubjects();
   const problems = loadProblems();
   if (subjects.some((subject) => subject.code === code)) {

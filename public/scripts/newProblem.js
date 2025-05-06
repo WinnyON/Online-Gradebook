@@ -10,12 +10,6 @@ document.getElementById('create_problem_form').addEventListener('submit', async 
     return;
   }
 
-  //   const data = {
-  //     code: subjectCode,
-  //     shortDescription: problemShortDescription,
-  //     deadline: problemDeadline,
-  //   };
-
   const data = new FormData();
   data.append('problemDescription', problemDescription);
   data.append('code', subjectCode);
@@ -41,23 +35,4 @@ document.getElementById('create_problem_form').addEventListener('submit', async 
   } catch (error) {
     console.error(`Error: ${error}`);
   }
-
-  // fetch(url, {
-  //   method: 'POST',
-  //   body: data,
-  // })
-  //   .then((resp) => {
-  //     if (resp.ok) {
-  //       alert('Problem added successfully!');
-  //     }
-  //     return resp.json();
-  //   })
-  //   .then((resp) => {
-  //     if (resp.error) {
-  //       alert(resp.error);
-  //     }
-  //   })
-  //   .catch((error) => {
-  //     console.error(`Error: ${error}`);
-  //   });
 });
