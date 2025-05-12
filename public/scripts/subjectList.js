@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-unused-vars
 function deleteSubject(id) {
   const data = {
     code: id,
