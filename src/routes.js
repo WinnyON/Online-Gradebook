@@ -1,6 +1,7 @@
 import express from 'express';
 import * as db from './db.js';
 
+// eslint-disable-next-line new-cap
 const router = express.Router();
 
 router.get('/', async (req, res) => {

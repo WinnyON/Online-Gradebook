@@ -5,6 +5,7 @@ import crypto from 'crypto';
 import path from 'path';
 import { existsSync, mkdirSync, unlink } from 'fs';
 
+// eslint-disable-next-line new-cap
 const router = express.Router();
 
 const uploadDir = './uploads';
@@ -57,19 +58,19 @@ router.post('/subjects', async (req, res) => {
   try {
     const result = await db.getUserByUsername(username);
     if (!result[0]) {
-      res.status(500).send('Server error while creating subject');
+      return res.status(500).send('Server error while creating subject');
     }
     try {
       await db.insertSubject(code, result[0][0].id, description);
       console.log(`New subject created successfully: ${code}`);
-      res.status(200).json({});
+      return res.status(200).json({});
     } catch (err2) {
       console.log(`Insert failed: ${err2.message}`);
-      res.status(500).json({ error: 'Error while creating subject' });
+      return res.status(500).json({ error: 'Error while creating subject' });
     }
   } catch (err) {
     console.log(`Error while getting user id: ${err.message}`);
-    res.status(500).send('Server error while creating subject');
+    return res.status(500).send('Server error while creating subject');
   }
 });
 
@@ -114,10 +115,10 @@ router.post('/problems', multerUpload.single('problemDescription'), async (req, 
   try {
     await db.insertProblem(problemShortDescription, problemDeadline, fileHandler.filename, code);
     console.log(`Problem added successfully to ${code}`);
-    res.status(200).json({});
+    return res.status(200).json({});
   } catch (err) {
     console.log(`Problem insert failed: ${err.message}`);
-    res.status(500).json({ error: 'Could not insert the problem' });
+    return res.status(500).json({ error: 'Could not insert the problem' });
   }
 });
 
