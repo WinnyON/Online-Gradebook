@@ -65,3 +65,25 @@ button:hover {
     background-color: grey;
     border-radius: 2px;
 }
+
+.subject_container {
+    background-color: rgb(244, 238, 238);
+    margin: 10px;
+    padding:2px 10px 10px 10px;
+}
+
+.create_problem_container {
+    margin: 20px;
+}
+
+#subject_user_select {
+    margin: 0px 0px 20px 0px;
+    min-width: 100px;
+}
+
+.error {
+    color: red;
+    font-weight: 500;
+    background-color: lightgray;
+    padding: 10px;
+}

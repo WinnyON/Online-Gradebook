@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online GradeBook</title>
+  <link rel="stylesheet" type="text/css" media="screen" href="styles/style.css">
+</head>
+<body>
+  <nav id="navbar">
+    <ul id="menu">
+      <li>
+        <a href="newSubject">New Subject</a>
+      </li>
+      <li>
+        <a href="/">All Subjects</a>
+      </li>
+    </ul>
+  </nav>
+  <h1>Create a new subject</h1>
+  <% 
+    if(errorMessage) { %>
+        <div class="error">
+            <p><%= errorMessage %></p>
+        </div>
+    <%            
+    } else { %>
+  <form id="create_subject_form">
+    <div class="form_group">
+        <label for="subject_code">Subject code:</label>
+        <input type="text" id="subject_code" name="subject_code" required>
+    </div>
+    <div class="form_group">
+        <label for="subject_description">Subject description:</label>
+        <textarea id="subject_description" name="subject_description" rows="4" required></textarea>
+    </div>
+    <div id="form_group">
+        <label for="subject_user">User:</label>
+        <select id="subject_user_select">
+            <% users.forEach(user => { %>
+                <option value="<%=user.username%>"><%= user.username %></option>
+            <% }); %>
+        </select>
+    </div>
+    <button type="submit">Create Subject</button>
+</form>
+<% } %>
+<script src="scripts/newSubject.js"></script>
+</body>
+</html>

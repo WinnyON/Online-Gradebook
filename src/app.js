@@ -1,12 +1,26 @@
 import express from 'express';
-import { existsSync, mkdirSync, writeFileSync, readFileSync, unlink } from 'fs';
+import { existsSync, mkdirSync, unlink } from 'fs';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import multer from 'multer';
 import path from 'path';
 import crypto from 'crypto';
+import mysql from 'mysql2';
+import ejs from 'ejs';
+
+const pool = mysql.createPool({
+  connectionLimit: 10,
+  database: 'naplo',
+  host: 'localhost',
+  port: 3306,
+  user: 'samuel',
+  password: 'my3sql',
+});
 
 const app = express();
+app.set('view engine', 'ejs');
+app.set('views', path.join(process.cwd(), 'views'));
+
 const uploadDir = './uploads';
 if (!existsSync('uploads')) mkdirSync('uploads');
 
@@ -36,102 +50,134 @@ const multerUpload = multer({
   },
 });
 
-function checkDirectories() {
-  if (!existsSync('data')) mkdirSync('data');
-  if (!existsSync('uploads')) mkdirSync('uploads');
-  if (!existsSync('data/subjects.json')) {
-    writeFileSync('data/subjects.json', '[]');
-  }
-  if (!existsSync('data/problems.json')) {
-    writeFileSync('data/problems.json', '[]');
-  }
-}
-
-function loadSubjects() {
-  checkDirectories();
-  const data = readFileSync('data/subjects.json', 'utf8');
-  return JSON.parse(data);
-}
-
-function saveSubjects(subjects) {
-  writeFileSync('data/subjects.json', JSON.stringify(subjects, null, 2));
-}
-
-function loadProblems() {
-  checkDirectories();
-  const data = readFileSync('data/problems.json', 'utf8');
-  return JSON.parse(data);
-}
-
-function saveProblems(problems) {
-  writeFileSync('data/problems.json', JSON.stringify(problems, null, 2));
-}
-
 function deleteFile(fileName) {
   const filePath = path.join(process.cwd(), 'uploads', fileName);
-  console.log(filePath);
   unlink(filePath, (err) => {
     if (err) {
       console.error('Error deleting file:', err);
+    } else {
+      console.log(`File deleted: ${filePath}`);
     }
   });
-}
-
-function deleteProblemByCode(subjectCode) {
-  let problems = loadProblems();
-  problems = problems.filter((problem) => {
-    if (problem.subjectCode !== subjectCode) {
-      return true;
-    }
-    deleteFile(problem.fileName);
-    return false;
-  });
-  saveProblems(problems);
-}
-
-function deleteSubjectByCode(subjects, subjectCode) {
-  deleteProblemByCode(subjectCode);
-  return subjects.filter((subject) => subject.code !== subjectCode);
 }
 
 app.use(cors());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('./public'));
+app.use('/uploads', express.static('./uploads'));
+
+app.get('/', (req, res) => {
+  const queryString =
+    'SELECT subjects.id, username, description FROM subjects JOIN users ON subjects.user_id = users.id';
+  pool.query(queryString, (err, result) => {
+    if (err) {
+      console.log(`Selection failed: ${err.message}`);
+      res.render('subjectList', { errorMessage: 'Selection failed when retrieving subjects data' });
+    } else {
+      console.log('Subject list retrieved and sent');
+      res.render('subjectList', { errorMessage: '', subjects: result });
+    }
+  });
+});
+
+app.get('/newSubject', (req, res) => {
+  const queryString = 'SELECT username FROM users';
+  pool.query(queryString, (err, result) => {
+    if (err) {
+      console.log(`Error while getting users: ${err.message}`);
+      res.render('newSubject', { errorMessage: 'Server error while getting users' });
+    } else {
+      console.log('User list retrieved and new subject page sent');
+      res.render('newSubject', { errorMessage: '', users: result });
+    }
+  });
+});
+
+app.get('/subjects/:subjectCode', (req, res) => {
+  const subjectCode = req.params.subjectCode;
+  if (!subjectCode) {
+    res.status(400).send('Error while requesting problems data');
+  }
+  const queryString = 'SELECT id, short_description, deadline, file_name FROM problems WHERE subject_code=?';
+  pool.query(queryString, [subjectCode], (err, result) => {
+    if (err) {
+      console.log(`Error while getting problems: ${err.message}`);
+      res.render('problemList', { subjectCode, errorMessage: 'Server error while getting problems' });
+    } else {
+      console.log('Problems for given subject retrieved and page sent');
+      res.render('problemList', { errorMessage: '', subjectCode, problems: result });
+    }
+  });
+});
 
 app.post('/api/subjects', (req, res) => {
   const code = req.body.code;
   const description = req.body.description;
-  if (!code || !description) {
+  const username = req.body.username;
+  if (!code || !description || !username) {
     return res.status(400).json({ error: 'Incorrect request data' });
   }
-  const subjects = loadSubjects();
 
-  if (subjects.some((subject) => subject.code === code)) {
-    return res.status(400).json({ error: 'Subject with this code already exists' });
-  }
-  const newSubject = {
-    code,
-    description,
-    problems: [],
-  };
-  subjects.push(newSubject);
-  saveSubjects(subjects);
-  console.log(`New subject created: ${code}`);
-  return res.status(201).json({});
+  let queryString = 'SELECT id FROM users WHERE username=?';
+  pool.query(queryString, [username], (err, result) => {
+    if (err) {
+      console.log(`Error while getting user id: ${err.message}`);
+      res.status(500).send('Server error while creating subject');
+    } else {
+      if (!result) {
+        res.status(500).send('Server error while creating subject');
+      }
+      queryString = 'INSERT INTO subjects VALUES (?, ?, ?)';
+      const values = [code, result[0].id, description];
+      pool.query(queryString, values, (err2) => {
+        if (err2) {
+          console.log(`Insert failed: ${err2.message}`);
+          res.status(500).json({ error: 'Error while creating subject' });
+        } else {
+          console.log(`New subject created successfully: ${code}`);
+          res.status(200).json({});
+        }
+      });
+    }
+  });
 });
 
 app.post('/api/delete_subject', (req, res) => {
   const code = req.body.code;
-  let subjects = loadSubjects();
-  if (subjects.some((subject) => subject.code === code)) {
-    subjects = deleteSubjectByCode(subjects, code);
-    saveSubjects(subjects);
-  } else {
-    return res.status(404).json({ error: 'Subject with this code does not exists' });
+  if (!code) {
+    res.status(400).json({ error: 'Subject code cannot be empty' });
+    return;
   }
-  console.log(`Subject deleted: ${code}`);
-  return res.status(200).json({});
+  const values = [code];
+  let queryString = 'SELECT file_name FROM problems WHERE subject_code=?';
+  pool.query(queryString, values, (err, result) => {
+    if (err) {
+      console.log(`File_name selection failed: ${err.message}`);
+      res.status(500).json({ error: 'Server error while deleting related problem files' });
+    } else {
+      result.forEach((file) => deleteFile(file.file_name));
+      queryString = 'DELETE FROM problems WHERE subject_code=?';
+      pool.query(queryString, values, (err2) => {
+        if (err2) {
+          console.log(`Deleting problems failed: ${err2.message}`);
+          res.status(500).json({ error: 'Server error while deleting related problems' });
+        } else {
+          console.log(`Problems deleted successfully for subject: ${code}`);
+          queryString = 'DELETE FROM subjects WHERE id = ?';
+          pool.query(queryString, values, (err3) => {
+            if (err3) {
+              console.log(`Delete failed: ${err3.message}`);
+              res.status(404).json({ error: 'Subject with this code does not exists' });
+            } else {
+              console.log(`Subject deleted successfully: ${code}`);
+              res.status(200).json({});
+            }
+          });
+        }
+      });
+    }
+  });
 });
 
 app.post('/api/problems', multerUpload.single('problemDescription'), (req, res) => {
@@ -142,22 +188,18 @@ app.post('/api/problems', multerUpload.single('problemDescription'), (req, res) 
   if (!code || !problemDeadline || !problemShortDescription || !fileHandler) {
     return res.status(404).json({ error: 'Incorrect request data' });
   }
-  const subjects = loadSubjects();
-  const problems = loadProblems();
-  if (subjects.some((subject) => subject.code === code)) {
-    const newProblem = {
-      subjectCode: code,
-      shortDescription: problemShortDescription,
-      deadline: problemDeadline,
-      fileName: fileHandler.filename,
-    };
-    problems.push(newProblem);
-    saveProblems(problems);
-    console.log(`New problem created for "${code}" subject`);
-  } else {
-    return res.status(404).json({ error: 'Subject with this code does not exists' });
-  }
-  return res.status(200).json({});
+
+  const queryString = 'INSERT INTO problems(short_description, deadline, file_name, subject_code) VALUES (?, ?, ?, ?)';
+  const values = [problemShortDescription, problemDeadline, fileHandler.filename, code];
+  pool.query(queryString, values, (err) => {
+    if (err) {
+      console.log(`Problem insert failed: ${err.message}`);
+      res.status(500).json({ error: 'Could not insert the problem' });
+    } else {
+      console.log(`Problem added successfully to ${code}`);
+      res.status(200).json({});
+    }
+  });
 });
 
 app.use((err, req, res, next) => {

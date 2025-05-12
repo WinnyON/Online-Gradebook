@@ -1,10 +1,10 @@
 document.getElementById('create_problem_form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const subjectCode = document.getElementById('subject_code').value;
+  const subjectCode = document.getElementById('subject_code_header').textContent;
   const problemShortDescription = document.getElementById('problem_short_description').value;
   const problemDeadline = document.getElementById('problem_deadline').value;
   const problemDescription = document.getElementById('problem_description').files[0];
-
+  console.log(subjectCode);
   if (!subjectCode || !problemShortDescription || !problemDeadline || !problemDescription) {
     alert('The subject code, the problem description and the deadline cannot be empty!');
     return;
@@ -26,8 +26,8 @@ document.getElementById('create_problem_form').addEventListener('submit', async 
     });
     const data2 = await resp.json();
     if (resp.ok) {
-      alert('Problem added successfully!');
       document.getElementById('create_problem_form').reset();
+      location.reload();
     }
     if (data2.error) {
       alert(data2.error);

@@ -2,8 +2,9 @@ document.getElementById('create_subject_form').addEventListener('submit', (e) =>
   e.preventDefault();
   const subjectCode = document.getElementById('subject_code').value;
   const subjectDescription = document.getElementById('subject_description').value;
+  const username = document.getElementById('subject_user_select').value;
 
-  if (!subjectCode || !subjectDescription) {
+  if (!subjectCode || !subjectDescription || !username) {
     alert('The subject code and description cannot be empty!');
     return;
   }
@@ -11,7 +12,7 @@ document.getElementById('create_subject_form').addEventListener('submit', (e) =>
   const data = {
     code: subjectCode,
     description: subjectDescription,
-    problems: [],
+    username,
   };
   const url = 'http://127.0.0.1:8080/api/subjects';
 
@@ -26,6 +27,7 @@ document.getElementById('create_subject_form').addEventListener('submit', (e) =>
       if (resp.ok) {
         alert('Subject created successfully!');
         document.getElementById('create_subject_form').reset();
+        window.location.href = '/';
       }
       return resp.json();
     })
