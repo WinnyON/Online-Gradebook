@@ -46,6 +46,11 @@ function getFileNamesForProblemDescriptions(subjectCode) {
   return pool.query(queryString, [subjectCode]);
 }
 
+function getFileNameForProblem(id) {
+  const queryString = 'SELECT file_name FROM problems WHERE id=?';
+  return pool.query(queryString, [id]);
+}
+
 function deleteProblems(subjectCode) {
   const queryString = 'DELETE FROM problems WHERE subject_code=?';
   return pool.query(queryString, [subjectCode]);
@@ -78,4 +83,5 @@ export {
   insertProblem,
   getSubjectDescription,
   deleteProblemById,
+  getFileNameForProblem,
 };

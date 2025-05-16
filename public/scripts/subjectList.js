@@ -15,7 +15,6 @@ function deleteSubject(id) {
   })
     .then((resp) => {
       if (resp.ok) {
-        alert('Subject deleted successfully!');
         document.getElementById(id).remove();
       }
       return resp.json();
@@ -38,7 +37,7 @@ function getDescription(id) {
     .then(async (resp) => {
       const subjectData = await resp.json();
       if (resp.ok) {
-        document.getElementById(id).innerText = subjectData.description;
+        document.getElementById(`desc_${id}`).innerText = subjectData.description;
       }
       return subjectData;
     })

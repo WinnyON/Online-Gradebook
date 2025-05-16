@@ -125,6 +125,8 @@ router.delete('/delete_problem/:id', async (req, res) => {
     res.status(400).json({ error: "Problem id doesn't exist!" });
   }
   try {
+    const result = await db.getFileNameForProblem(id);
+    deleteFile(result[0][0].file_name);
     await db.deleteProblemById(id);
     console.log(`Problem deleted succesfully: ${id}`);
     res.status(200).json({});
@@ -143,9 +145,9 @@ router.post('/problems', multerUpload.single('problemDescription'), async (req, 
     return res.status(404).json({ error: 'Incorrect request data' });
   }
   try {
-    await db.insertProblem(problemShortDescription, problemDeadline, fileHandler.filename, code);
+    const result = await db.insertProblem(problemShortDescription, problemDeadline, fileHandler.filename, code);
     console.log(`Problem added successfully to ${code}`);
-    return res.status(200).json({});
+    return res.status(200).json({ id: result[0].insertId, fileName: fileHandler.filename });
   } catch (err) {
     console.log(`Problem insert failed: ${err.message}`);
     return res.status(500).json({ error: 'Could not insert the problem' });

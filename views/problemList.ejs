@@ -17,7 +17,7 @@
     </ul>
   </nav>
   <h1 id="subject_code_header"><%= subjectCode %></h1>
-  <div class="subject_list">
+  <div id="subject_list">
     <% 
     if(errorMessage) { %>
         <div class="error">
@@ -27,7 +27,7 @@
     } else {
     problems.forEach( problem => {
         const date = new Date(problem.deadline)
-        const shorterDateTime = `${date.toLocaleDateString()} ${date.toLocaleTimeString()}` 
+        const shorterDateTime = `${date.toLocaleDateString()}` 
         %>
     <div class="subject_container" id="<%= problem.id %>">
         <h2><%= problem.short_description %></h2>
