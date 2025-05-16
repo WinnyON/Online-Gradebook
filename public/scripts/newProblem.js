@@ -62,7 +62,7 @@ function deleteProblem(id) {
   fetch(url, {
     method: 'DELETE',
   })
-    .then(async (resp) => {
+    .then((resp) => {
       if (resp.ok) {
         document.getElementById(id).remove();
       }
