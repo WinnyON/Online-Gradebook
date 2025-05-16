@@ -16,7 +16,7 @@ document.getElementById('create_problem_form').addEventListener('submit', async 
   data.append('problemShortDescription', problemShortDescription);
   data.append('deadline', problemDeadline);
 
-  const url = 'http://127.0.0.1:8080/api/problems';
+  const url = '/api/problems';
 
   try {
     console.log(data);
@@ -36,3 +36,28 @@ document.getElementById('create_problem_form').addEventListener('submit', async 
     console.error(`Error: ${error}`);
   }
 });
+
+// eslint-disable-next-line no-unused-vars
+function deleteProblem(id) {
+  if (!id) {
+    return;
+  }
+  const url = `/api/delete_problem/${id}`;
+  fetch(url, {
+    method: 'DELETE',
+  })
+    .then(async (resp) => {
+      if (resp.ok) {
+        document.getElementById(id).remove();
+      }
+      return resp.json();
+    })
+    .then((resp) => {
+      if (resp.error) {
+        alert(resp.error);
+      }
+    })
+    .catch((error) => {
+      console.error(`Error: ${error}`);
+    });
+}

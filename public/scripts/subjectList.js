@@ -4,7 +4,7 @@ function deleteSubject(id) {
     code: id,
   };
 
-  const url = 'http://127.0.0.1:8080/api/delete_subject';
+  const url = '/api/delete_subject';
 
   fetch(url, {
     method: 'POST',
@@ -19,6 +19,28 @@ function deleteSubject(id) {
         document.getElementById(id).remove();
       }
       return resp.json();
+    })
+    .then((resp) => {
+      if (resp.error) {
+        alert(resp.error);
+      }
+    })
+    .catch((error) => {
+      console.error(`Error: ${error}`);
+    });
+}
+
+// eslint-disable-next-line no-unused-vars
+function getDescription(id) {
+  const url = `/api/subject_description/${id}`;
+
+  fetch(url)
+    .then(async (resp) => {
+      const subjectData = await resp.json();
+      if (resp.ok) {
+        document.getElementById(id).innerText = subjectData.description;
+      }
+      return subjectData;
     })
     .then((resp) => {
       if (resp.error) {

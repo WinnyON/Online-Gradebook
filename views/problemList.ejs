@@ -33,6 +33,7 @@
         <h2><%= problem.short_description %></h2>
         <h3>Deadline: <%= shorterDateTime %></h3>
         <p>Detailed description: <a href="../uploads/<%= problem.file_name %>"><%= problem.file_name %></a></p>
+        <button class="delete_button" onclick="deleteProblem('<%= problem.id %>')">Delete</button>
     </div>
     <% }); 
     } %>

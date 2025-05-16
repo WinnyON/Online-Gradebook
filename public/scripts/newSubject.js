@@ -14,7 +14,8 @@ document.getElementById('create_subject_form').addEventListener('submit', (e) =>
     description: subjectDescription,
     username,
   };
-  const url = 'http://127.0.0.1:8080/api/subjects';
+
+  const url = '/api/subjects';
 
   fetch(url, {
     method: 'POST',

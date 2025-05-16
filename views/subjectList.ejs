@@ -26,11 +26,12 @@
     <%            
     } else {
     subjects.forEach( subject => { %>
-    <div class="subject_container" id="<%= subject.id %>">
-        <h2><a href="subjects/<%= subject.id %>"><%= subject.id %></a></h2>
+    <div class="subject_container">
+        <button class="subject_code_button" onclick="getDescription('<%= subject.id %>')"><h2><%= subject.id %></h2></button>
         <h3>Created by <%= subject.username %></h3>
-        <p><%= subject.description %></p>
-        <button onclick="deleteSubject('<%= subject.id %>')">Delete subject</button>
+         <p id="<%= subject.id %>"></p>
+        <a href="subjects/<%= subject.id %>" class="open_subject">Open</a>
+        <button onclick="deleteSubject('<%= subject.id %>')" class="delete_button">Delete subject</button>
     </div>
     <% })
     } %>

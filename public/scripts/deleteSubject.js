@@ -11,7 +11,7 @@ document.getElementById('delete_subject_form').addEventListener('submit', (e) =>
     code: subjectCode,
   };
 
-  const url = 'http://127.0.0.1:8080/api/delete_subject';
+  const url = '/api/delete_subject';
 
   fetch(url, {
     method: 'POST',

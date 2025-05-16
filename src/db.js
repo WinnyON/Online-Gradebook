@@ -25,6 +25,11 @@ function getProblems(subjectCode) {
   return pool.query(queryString, [subjectCode]);
 }
 
+function getSubjectDescription(subjectCode) {
+  const queryString = 'SELECT description FROM subjects WHERE id=?';
+  return pool.query(queryString, [subjectCode]);
+}
+
 function getUserByUsername(username) {
   const queryString = 'SELECT id FROM users WHERE username=?';
   return pool.query(queryString, [username]);
@@ -44,6 +49,11 @@ function getFileNamesForProblemDescriptions(subjectCode) {
 function deleteProblems(subjectCode) {
   const queryString = 'DELETE FROM problems WHERE subject_code=?';
   return pool.query(queryString, [subjectCode]);
+}
+
+function deleteProblemById(id) {
+  const queryString = 'DELETE FROM problems WHERE id=?';
+  return pool.query(queryString, [id]);
 }
 
 function deleteSubject(subjectCode) {
@@ -66,4 +76,6 @@ export {
   deleteProblems,
   deleteSubject,
   insertProblem,
+  getSubjectDescription,
+  deleteProblemById,
 };

@@ -48,6 +48,21 @@ function deleteFile(fileName) {
   });
 }
 
+router.get('/subject_description/:subjectCode', async (req, res) => {
+  const subjectCode = req.params.subjectCode;
+  if (!subjectCode) {
+    res.status(400).json({ error: "Subject code doesn't exist!" });
+  }
+  try {
+    const result = await db.getSubjectDescription(subjectCode);
+    console.log('Subject description retrieved and sent');
+    res.status(200).json(result[0][0]);
+  } catch (err) {
+    console.log(`Error while getting subject description: ${err.message}`);
+    res.status(400).json({ error: 'Error while getting subject description' });
+  }
+});
+
 router.post('/subjects', async (req, res) => {
   const code = req.body.code;
   const description = req.body.description;
@@ -101,6 +116,21 @@ router.post('/delete_subject', async (req, res) => {
   } catch (err) {
     console.log(`File_name selection failed: ${err.message}`);
     res.status(500).json({ error: 'Server error while deleting related problem files' });
+  }
+});
+
+router.delete('/delete_problem/:id', async (req, res) => {
+  const id = req.params.id;
+  if (!id) {
+    res.status(400).json({ error: "Problem id doesn't exist!" });
+  }
+  try {
+    await db.deleteProblemById(id);
+    console.log(`Problem deleted succesfully: ${id}`);
+    res.status(200).json({});
+  } catch (err) {
+    console.log(`Error while deleting subject: ${err.message}`);
+    res.status(400).json({ error: 'Error while deleting problem' });
   }
 });
 
