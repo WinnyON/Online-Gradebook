@@ -137,18 +137,18 @@ router.post('/delete_subject', async (req, res) => {
       try {
         await db.deleteSubject(code);
         console.log(`Subject deleted successfully: ${code}`);
-        res.status(200).json({});
+        return res.status(200).json({});
       } catch (err3) {
         console.log(`Delete failed: ${err3.message}`);
-        res.status(404).json({ error: 'Subject with this code does not exists' });
+        return res.status(404).json({ error: 'Subject with this code does not exists' });
       }
     } catch (err2) {
       console.log(`Deleting problems failed: ${err2.message}`);
-      res.status(500).json({ error: 'Server error while deleting related problems' });
+      return res.status(500).json({ error: 'Server error while deleting related problems' });
     }
   } catch (err) {
     console.log(`Database error: ${err.message}`);
-    res.status(500).json({ error: 'Server error while deleting subject' });
+    return res.status(500).json({ error: 'Server error while deleting subject' });
   }
 });
 
@@ -159,7 +159,7 @@ router.delete('/delete_problem/:id', async (req, res) => {
   const id = req.params.id;
   const userId = req.user.id;
   if (!id) {
-    res.status(400).json({ error: "Problem id doesn't exist!" });
+    return res.status(400).json({ error: "Problem id doesn't exist!" });
   }
   try {
     const checkResult = await db.checkProblem(id, userId);
@@ -170,10 +170,10 @@ router.delete('/delete_problem/:id', async (req, res) => {
     deleteFile(result[0][0].file_name);
     await db.deleteProblemById(id);
     console.log(`Problem deleted succesfully: ${id}`);
-    res.status(200).json({});
+    return res.status(200).json({});
   } catch (err) {
     console.log(`Error while deleting problem: ${err.message}`);
-    res.status(400).json({ error: 'Error while deleting problem' });
+    return res.status(400).json({ error: 'Error while deleting problem' });
   }
 });
 

@@ -20,7 +20,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-router.get('/login', async (req, res) => {
+router.get('/login', (req, res) => {
   try {
     const user = req.user;
     let username = '';
@@ -34,7 +34,7 @@ router.get('/login', async (req, res) => {
   }
 });
 
-router.get('/register', async (req, res) => {
+router.get('/register', (req, res) => {
   try {
     const user = req.user;
     let username = '';
