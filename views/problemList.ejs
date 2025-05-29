@@ -6,16 +6,7 @@
   <link rel="stylesheet" type="text/css" media="screen" href="../styles/style.css">
 </head>
 <body>
-  <nav id="navbar">
-    <ul id="menu">
-      <li>
-        <a href="../newSubject">New Subject</a>
-      </li>
-      <li>
-        <a href="/">All Subjects</a>
-      </li>
-    </ul>
-  </nav>
+  <%- include('menu', {username}) %>
   <h1 id="subject_code_header"><%= subjectCode %></h1>
   <div id="subject_list">
     <% 
@@ -33,11 +24,14 @@
         <h2><%= problem.short_description %></h2>
         <h3>Deadline: <%= shorterDateTime %></h3>
         <p>Detailed description: <a href="../uploads/<%= problem.file_name %>"><%= problem.file_name %></a></p>
+        <% if(isOwner) { %>
         <button class="delete_button" onclick="deleteProblem('<%= problem.id %>')">Delete</button>
+        <% } %>
     </div>
     <% }); 
     } %>
   </div>
+  <% if (isOwner) { %>
   <div class="create_problem_container">
     <h1>Create a new problem</h1>
     <form id="create_problem_form">
@@ -56,6 +50,7 @@
         <button type="submit">Create Problem</button>
     </form>
   </div>
+  <% } %>
   <script src="../scripts/newProblem.js"></script> 
 </body>
 </html>

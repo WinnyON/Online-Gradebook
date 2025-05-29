@@ -2,9 +2,9 @@ document.getElementById('create_subject_form').addEventListener('submit', (e) =>
   e.preventDefault();
   const subjectCode = document.getElementById('subject_code').value;
   const subjectDescription = document.getElementById('subject_description').value;
-  const username = document.getElementById('subject_user_select').value;
+  // const username = document.getElementById('subject_user_select').value;
 
-  if (!subjectCode || !subjectDescription || !username) {
+  if (!subjectCode || !subjectDescription) {
     alert('The subject code and description cannot be empty!');
     return;
   }
@@ -12,7 +12,7 @@ document.getElementById('create_subject_form').addEventListener('submit', (e) =>
   const data = {
     code: subjectCode,
     description: subjectDescription,
-    username,
+    // username,
   };
 
   const url = '/api/subjects';

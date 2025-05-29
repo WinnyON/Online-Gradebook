@@ -30,8 +30,13 @@ function getSubjectDescription(subjectCode) {
   return pool.query(queryString, [subjectCode]);
 }
 
-function getUserByUsername(username) {
+function getUserIdByUsername(username) {
   const queryString = 'SELECT id FROM users WHERE username=?';
+  return pool.query(queryString, [username]);
+}
+
+function getUserByUsername(username) {
+  const queryString = 'SELECT * FROM users WHERE username=?';
   return pool.query(queryString, [username]);
 }
 
@@ -71,11 +76,33 @@ function insertProblem(problemShortDescription, problemDeadline, filename, code)
   return pool.query(queryString, [problemShortDescription, problemDeadline, filename, code]);
 }
 
+function createUser(id, username, hash) {
+  const queryString = 'INSERT INTO users(id, username, password) VALUES (?, ?, ?)';
+  return pool.query(queryString, [id, username, hash]);
+}
+
+function checkSubject(code, userId) {
+  const queryString = 'SELECT 1 FROM subjects WHERE user_id = ? AND id = ?';
+  return pool.query(queryString, [userId, code]);
+}
+
+function checkProblem(id, userId) {
+  const queryString =
+    'SELECT 1 FROM problems JOIN subjects ON problems.subject_code = subjects.id WHERE user_id = ? AND problems.id = ?';
+  return pool.query(queryString, [userId, id]);
+}
+
+function getOwner(code) {
+  const queryString = 'SELECT user_id FROM subjects WHERE id = ?';
+  return pool.query(queryString, [code]);
+}
+
 export {
   findAllSubjects,
   getAllUsers,
   getProblems,
   insertSubject,
+  getUserIdByUsername,
   getUserByUsername,
   getFileNamesForProblemDescriptions,
   deleteProblems,
@@ -84,4 +111,8 @@ export {
   getSubjectDescription,
   deleteProblemById,
   getFileNameForProblem,
+  createUser,
+  checkSubject,
+  checkProblem,
+  getOwner,
 };

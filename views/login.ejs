@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online GradeBook</title>
+  <link rel="stylesheet" type="text/css" media="screen" href="styles/style.css">
+</head>
+<body>
+  <%- include('menu', {username}) %>
+  <h1>Login</h1>
+  <form id="login_form" method="POST">
+    <div class="form_group">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+    </div>
+    <div class="form_group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+    <button type="submit">Log in</button>
+    <a href="/register" id="register_text">Create New Account Instead</a>
+  </form>
+  <script src="scripts/login.js"></script>
+</body>
+</html>

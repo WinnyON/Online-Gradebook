@@ -6,16 +6,7 @@
   <link rel="stylesheet" type="text/css" media="screen" href="styles/style.css">
 </head>
 <body>
-   <nav id="navbar">
-    <ul id="menu">
-      <li>
-        <a href="newSubject">New Subject</a>
-      </li>
-      <li>
-        <a href="/">All Subjects</a>
-      </li>
-    </ul>
-  </nav>
+  <%- include('menu', {username}) %>
   <h1>List of subjects</h1>
   <div class="subject_list">
     <% 
@@ -31,7 +22,9 @@
         <h3>Created by <%= subject.username %></h3>
          <p id="desc_<%= subject.id %>"></p>
         <a href="subjects/<%= subject.id %>" class="open_subject">Open</a>
+        <% if(username == subject.username) {%>
         <button onclick="deleteSubject('<%= subject.id %>')" class="delete_button">Delete subject</button>
+        <% } %>
     </div>
     <% })
     } %>

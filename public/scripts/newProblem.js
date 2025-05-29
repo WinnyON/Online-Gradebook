@@ -53,7 +53,6 @@ document.getElementById('create_problem_form').addEventListener('submit', async 
   }
 });
 
-// eslint-disable-next-line no-unused-vars
 function deleteProblem(id) {
   if (!id) {
     return;
@@ -70,10 +69,21 @@ function deleteProblem(id) {
     })
     .then((resp) => {
       if (resp.error) {
-        alert(resp.error);
+        let errorDiv = document.getElementById(id).getElementsByClassName('error')[0];
+        if (errorDiv) {
+          errorDiv.textContent = resp.error;
+        } else {
+          errorDiv = document.createElement('div');
+          errorDiv.className = 'error';
+          errorDiv.textContent = resp.error;
+          document.getElementById(id).appendChild(errorDiv);
+        }
+        // alert(resp.error);
       }
     })
     .catch((error) => {
       console.error(`Error: ${error}`);
     });
 }
+
+deleteProblem();
