@@ -23,9 +23,6 @@ function applyChanges(problemId) {
     body: JSON.stringify(data),
   })
     .then((resp) => {
-      if (resp.ok) {
-        alert('Changes applied successfully!');
-      }
       return resp.json();
     })
     .then((resp) => {

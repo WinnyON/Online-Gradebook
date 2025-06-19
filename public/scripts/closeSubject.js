@@ -8,7 +8,6 @@ function closeSubject(subjectCode) {
   })
     .then((resp) => {
       if (resp.ok) {
-        alert('Subject closed successfully!');
         location.reload();
       }
       return resp.json();

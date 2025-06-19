@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Online GradeBook</title>
-  <link rel="stylesheet" type="text/css" media="screen" href="../styles/style.css">
-</head>
+<%- include('head') %>
 <body>
   <%- include('menu', {username, role}) %>
   <h1 id="subject_code_header"><%= subjectCode %></h1>
@@ -13,7 +9,7 @@
   <div id="subject_description">
     <label for="subject_description_input">Subject Description:</label>
     <input type="text" name="subject_description_input" id="subject_description_input" value="<%= subjectDescription %>" required>
-    <button class="apply_changes_button" onclick="updateSubjectDescription('<%= subjectCode %>')">Update Description</button>
+    <button class="button apply_changes_button" onclick="updateSubjectDescription('<%= subjectCode %>')">Update Description</button>
   </div>
   <div id="edit_options">
     <a href="/subjects/<%= subjectCode %>/students" class="open_subject">Invite Students</a>
@@ -46,7 +42,7 @@
         <input type="date" id="deadline_<%= problem.id %>" name="deadline_<%= problem.id %>" required value="<%= formattedDateForInput %>">
         <p>Detailed description: <a href="../uploads/<%= problem.file_name %>"><%= problem.file_name %></a></p>
         <button class="delete_button" onclick="deleteProblem('<%= problem.id %>')">Delete</button>
-        <button class="update_button" onclick="updateProblem('<%= problem.id %>')">Update</button>
+        <button class="button update_button" onclick="updateProblem('<%= problem.id %>')">Update</button>
         <% } else { %>
         <h2><%= problem.short_description %></h2>
         <h3>Deadline: <%= shorterDateTime %></h3>
@@ -55,7 +51,7 @@
         <% if (role === 'student') { %>
           <h3>My grade: <%= problem.grade ?? '-' %></h3>
           <p>Weight: <%= problem.weight %>%</p>
-          <button id="grade_statistics_<%= problem.id %>" onclick="showGradeStatistics('<%= problem.id %>')">Show Grade Statistics</button>
+          <button class="button" id="grade_statistics_<%= problem.id %>" onclick="showGradeStatistics('<%= problem.id %>')">Show Grade Statistics</button>
         <% } %>
     </div>
     <% }); 
@@ -64,10 +60,11 @@
   <% if(role === 'student') { %>
   <div id="final_grade_container">
     <h2 id="final_grade_header">Final Grade: <%= grade ?? '-' %></h2>
-    <button id="final_grade_statistics_button" onclick="showFinalGradeStatistics('<%= subjectCode %>')">Show Final Grade Statistics</button>
+    <button class="button" id="final_grade_statistics_button" onclick="showFinalGradeStatistics('<%= subjectCode %>')">Show Final Grade Statistics</button>
   </div>
   <% } %>
   <% if (isOwner) { %>
+  <hr>
   <div class="create_problem_container">
     <h1>Create a new problem</h1>
     <form id="create_problem_form">
@@ -83,7 +80,7 @@
             <label for="problem_description">Detailed Description (PDF):</label>
             <input type="file" id="problem_description" name="problem_description" accept="application/pdf" required>
         </div>
-        <button type="submit">Create Problem</button>
+        <button class="button" type="submit">Create Problem</button>
     </form>
   </div>
   <% } %>

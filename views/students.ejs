@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Online GradeBook</title>
-  <link rel="stylesheet" type="text/css" media="screen" href="../../styles/style.css">
-</head>
+<%- include('head') %>
 <body>
   <%- include('menu', {username, role}) %>
    <% 
@@ -25,7 +21,7 @@
       <div class="subject_container" id="<%= student.username %>">
           <span class="student_full_name"><%= student.full_name %></span>
           <span class="student_username">(<%= student.username %>)</span>
-          <button class="remove_student_button" onclick="removeStudent('<%= student.username %>', '<%= subjectCode %>')">Remove From Subject</button>
+          <button class="button remove_student_button" onclick="removeStudent('<%= student.username %>', '<%= subjectCode %>')">Remove From Subject</button>
       </div>
       <% }); %>
     </div>
@@ -36,7 +32,7 @@
       <div class="subject_container" id="<%= student.username %>">
           <span class="student_full_name"><%= student.full_name %></span>
           <span class="student_username">(<%= student.username %>)</span>
-          <button class="revoke_invite_button" onclick="revokeInvite('<%= student.username %>', '<%= subjectCode %>')">Revoke Invite</button>
+          <button class="button revoke_invite_button" onclick="revokeInvite('<%= student.username %>', '<%= subjectCode %>')">Revoke Invite</button>
       </div>
       <% }); %>
     </div>
@@ -47,7 +43,7 @@
       <div class="subject_container" id="<%= student.username %>">
           <span class="student_full_name"><%= student.full_name %></span>
           <span class="student_username">(<%= student.username %>)</span>
-          <button class="invite_student_button" onclick="inviteStudent('<%= student.username %>', '<%= subjectCode %>')">Send Invite</button>
+          <button class="button invite_student_button" onclick="inviteStudent('<%= student.username %>', '<%= subjectCode %>')">Send Invite</button>
       </div>
       <% }); %>
     </div>

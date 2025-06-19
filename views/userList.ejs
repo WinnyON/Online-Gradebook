@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Online GradeBook</title>
-  <link rel="stylesheet" type="text/css" media="screen" href="styles/style.css">
-</head>
+<%- include('head') %>
 <body>
   <%- include('menu', {username, role}) %>
   <h1 id="user_list_header">List of users</h1>
@@ -17,11 +13,12 @@
     <%            
     } else {
     users.forEach( user => { %>
-    <div class="subject_container" id="<%= user.username %>">
+    <div class="user_container subject_container" id="<%= user.username %>">
         <span class="user_full_name"><%= user.full_name %></span>
         <span class="user_role">(<%= user.role %>)</span>
         <% if(user.role === 'student') { %>
-        <button class="change_role_button" onclick="makeTeacher('<%= user.username %>')">Make Teacher</button>
+          <br>
+          <button class="button change_role_button" onclick="makeTeacher('<%= user.username %>')">Make Teacher</button>
         <% } %>
     </div>
     <% }); 

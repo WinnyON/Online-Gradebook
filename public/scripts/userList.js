@@ -63,7 +63,7 @@ function inviteStudent(username, subjectCode) {
         const divHtml = `<div class="subject_container" id="${username}">
                           <span class="student_full_name">${fullName}</span>
                           <span class="student_username">(${username})</span>
-                          <button class="revoke_invite_button" onclick="revokeInvite('${username}', '${subjectCode}')">Revoke Invite</button>
+                          <button class="button revoke_invite_button" onclick="revokeInvite('${username}', '${subjectCode}')">Revoke Invite</button>
                         </div>`;
         document.getElementById('pending_invites').insertAdjacentHTML('beforeend', divHtml);
       }
@@ -111,7 +111,7 @@ function revokeInvite(username, subjectCode) {
         const divHtml = `<div class="subject_container" id="${username}">
                           <span class="student_full_name">${fullName}</span>
                           <span class="student_username">(${username})</span>
-                          <button class="invite_student_button" onclick="inviteStudent('${username}', '${subjectCode}')">Send Invite</button>
+                          <button class="button invite_student_button" onclick="inviteStudent('${username}', '${subjectCode}')">Send Invite</button>
                         </div>`;
         document.getElementById('other_students').insertAdjacentHTML('beforeend', divHtml);
       }
@@ -159,7 +159,7 @@ function removeStudent(username, subjectCode) {
         const divHtml = `<div class="subject_container" id="${username}">
                           <span class="student_full_name">${fullName}</span>
                           <span class="student_username">(${username})</span>
-                          <button class="invite_student_button" onclick="inviteStudent('${username}', '${subjectCode}')">Send Invite</button>
+                          <button class="button invite_student_button" onclick="inviteStudent('${username}', '${subjectCode}')">Send Invite</button>
                         </div>`;
         document.getElementById('other_students').insertAdjacentHTML('beforeend', divHtml);
       }

@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Online GradeBook</title>
-  <link rel="stylesheet" type="text/css" media="screen" href="styles/style.css">
-</head>
+<%- include('head') %>
 <body>
   <%- include('menu', {username, role}) %>
   <% if(role === 'student'){ %>
@@ -12,7 +8,7 @@
   <% } else {%>
   <h1>List of subjects</h1>
   <% } %>
-  <div class="subject_list">
+  <div class="container-fluid subject_list">
     <% 
     if(errorMessage) { %>
         <div class="error">

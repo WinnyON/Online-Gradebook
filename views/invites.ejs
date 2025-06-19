@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Online GradeBook</title>
-  <link rel="stylesheet" type="text/css" media="screen" href="styles/style.css">
-</head>
+<%- include('head') %>
 <body>
   <%- include('menu', {username, role}) %>
   <h1 id="invite_header">My invites</h1>
@@ -19,8 +15,8 @@
     invites.forEach( subject => { %>
     <div class="subject_container" id="<%= subject.subject_code %>">
         <p>You were invited to <b><%=subject.subject_code %></b> by <%=subject.full_name %></p>
-        <button class="accept_invite_button" onclick="handleInvite('<%=subject.subject_code%>', 1)">Accept Invite</button>
-        <button class="reject_invite_button" onclick="handleInvite('<%=subject.subject_code%>', 0)">Reject Invite</button>
+        <button class="button accept_invite_button" onclick="handleInvite('<%=subject.subject_code%>', 1)">Accept Invite</button>
+        <button class="delete_button reject_invite_button" onclick="handleInvite('<%=subject.subject_code%>', 0)">Reject Invite</button>
     </div>
     <% }); 
     } %>

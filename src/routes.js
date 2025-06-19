@@ -71,7 +71,6 @@ router.get('/userList', async (req, res) => {
   if (user && user.role === 'teacher') {
     try {
       const result = await db.getAllUsers();
-      console.log(result[0]);
       res.render('userList', { errorMessage: '', users: result[0], username, role });
     } catch (err) {
       console.log(`Error while getting users: ${err.message}`);

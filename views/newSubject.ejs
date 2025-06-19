@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Online GradeBook</title>
-  <link rel="stylesheet" type="text/css" media="screen" href="styles/style.css">
-</head>
+<%- include('head') %>
 <body>
   <%- include('menu', {username, role}) %>
   <h1>Create a new subject</h1>
@@ -24,7 +20,7 @@
         <label for="subject_description">Subject description:</label>
         <textarea id="subject_description" name="subject_description" rows="4" required></textarea>
     </div>
-    <button type="submit">Create Subject</button>
+    <button class="button" type="submit">Create Subject</button>
 </form>
 <% } %>
 <script src="scripts/newSubject.js"></script>
