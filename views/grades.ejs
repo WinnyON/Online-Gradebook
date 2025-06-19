@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online GradeBook</title>
+  <link rel="stylesheet" type="text/css" media="screen" href="../../styles/style.css">
+</head>
+<body>
+  <%- include('menu', {username, role}) %>
+   <% 
+    if(errorMessage) { %>
+        <div class="error">
+            <p><%= errorMessage %></p>
+        </div>
+    <% } else { %>
+     <h1 id="subject_code_header"><%= subjectCode %></h1> 
+     <button id="close_subject_button" onclick="closeSubject('<%= subjectCode %>')">Close Subject</button>
+     <h2 id="problems_header">Problems</h2>
+     <hr>
+    <% } 
+  if(!errorMessage) { %>
+  <div id="problem_list">
+    <% problems.forEach(problem => { %>
+        <a href="/subjects/<%=subjectCode%>/grades/<%=problem.id%>" class="problem_link" id="<%= problem.id %>">
+            <h3>
+                <%= problem.short_description %>
+            </h3>
+        </a>
+    <% }); %>
+  </div>
+  <div id="file_grades">
+    <h2 id="final_grade_header">Final Grades</h2>
+    <hr>
+    <table>
+    <tr>
+        <th>Name</th>
+        <th>Grade</th>
+    </tr>
+    <% studentGrades.forEach(student => { %>
+        <tr class="student_grade_row">
+            <td class="student_name"><%= student.full_name %> (<%= student.username %>)</td>
+            <td class="student_grade"><%=student.grade ?? '-' %></td>
+        </tr>
+    <% }); %>   
+    </table>
+  </div>
+  <% } %>
+  <script src="/scripts/closeSubject.js"></script>
+</body>
+</html>

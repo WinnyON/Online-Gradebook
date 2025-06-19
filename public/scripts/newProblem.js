@@ -11,53 +11,55 @@ function getHTML(problem) {
 `;
 }
 
-document.getElementById('create_problem_form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const subjectCode = document.getElementById('subject_code_header').textContent;
-  const problemShortDescription = document.getElementById('problem_short_description').value;
-  const problemDeadline = document.getElementById('problem_deadline').value;
-  const problemDescription = document.getElementById('problem_description').files[0];
-  if (!subjectCode || !problemShortDescription || !problemDeadline || !problemDescription) {
-    alert('The subject code, the problem description and the deadline cannot be empty!');
-    return;
-  }
-  const data = new FormData();
-  data.append('problemDescription', problemDescription);
-  data.append('code', subjectCode);
-  data.append('problemShortDescription', problemShortDescription);
-  data.append('deadline', problemDeadline);
-  const url = '/api/problems';
-  try {
-    console.log(data);
-    const resp = await fetch(url, {
-      method: 'POST',
-      body: data,
-    });
-    const data2 = await resp.json();
-    if (resp.ok) {
-      document.getElementById('create_problem_form').reset();
-      // location.reload();
-      const htmlString = getHTML({
-        id: data2.id,
-        problemShortDescription,
-        problemDeadline,
-        problemDescription: data2.fileName,
+const createProblemForm = document.getElementById('create_problem_form');
+if (createProblemForm) {
+  createProblemForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const subjectCode = document.getElementById('subject_code_header').textContent;
+    const problemShortDescription = document.getElementById('problem_short_description').value;
+    const problemDeadline = document.getElementById('problem_deadline').value;
+    const problemDescription = document.getElementById('problem_description').files[0];
+    if (!subjectCode || !problemShortDescription || !problemDeadline || !problemDescription) {
+      alert('The subject code, the problem description and the deadline cannot be empty!');
+      return;
+    }
+    const data = new FormData();
+    data.append('problemDescription', problemDescription);
+    data.append('code', subjectCode);
+    data.append('problemShortDescription', problemShortDescription);
+    data.append('deadline', problemDeadline);
+    const url = '/api/problems';
+    try {
+      // console.log(data);
+      const resp = await fetch(url, {
+        method: 'POST',
+        body: data,
       });
-      document.getElementById('subject_list').insertAdjacentHTML('beforeend', htmlString);
+      const data2 = await resp.json();
+      if (resp.ok) {
+        document.getElementById('create_problem_form').reset();
+        const htmlString = getHTML({
+          id: data2.id,
+          problemShortDescription,
+          problemDeadline,
+          problemDescription: data2.fileName,
+        });
+        document.getElementById('subject_list').insertAdjacentHTML('beforeend', htmlString);
+      }
+      if (data2.error) {
+        alert(data2.error);
+      }
+    } catch (error) {
+      console.error(`Error: ${error}`);
     }
-    if (data2.error) {
-      alert(data2.error);
-    }
-  } catch (error) {
-    console.error(`Error: ${error}`);
-  }
-});
+  });
+}
 
 function deleteProblem(id) {
   if (!id) {
     return;
   }
-  const url = `/api/delete_problem/${id}`;
+  const url = `/api/problems/${id}`;
   fetch(url, {
     method: 'DELETE',
   })
@@ -78,7 +80,6 @@ function deleteProblem(id) {
           errorDiv.textContent = resp.error;
           document.getElementById(id).appendChild(errorDiv);
         }
-        // alert(resp.error);
       }
     })
     .catch((error) => {
@@ -87,3 +88,126 @@ function deleteProblem(id) {
 }
 
 deleteProblem();
+
+function createStatistics(data) {
+  return `
+    <div class="statistics">
+        <span>Min: ${data.min ?? '-'}</span><br>
+        <span>Max: ${data.max ?? '-'}</span><br>
+        <span>Average: ${data.avg ?? '-'}</span>
+    </div>
+  `;
+}
+
+async function showGradeStatistics(problemId) {
+  if (!problemId) {
+    return;
+  }
+  const statisticsDiv = document.getElementById(problemId).getElementsByClassName('statistics')[0];
+  if (statisticsDiv) {
+    statisticsDiv.remove();
+    document.getElementById(`grade_statistics_${problemId}`).textContent = 'Show Grade Statistics';
+    return;
+  }
+  const url = `/api/statistics?problemId=${problemId}`;
+  const resp = await fetch(url);
+  const data = await resp.json();
+  if (resp.ok) {
+    const html = createStatistics(data);
+    document.getElementById(problemId).insertAdjacentHTML('beforeend', html);
+    document.getElementById(`grade_statistics_${problemId}`).textContent = 'Hide Grade Statistics';
+  } else {
+    const html = `<div class="statistics">There was an error: ${data.error}</div>`;
+    document.getElementById(problemId).insertAdjacentHTML('beforeend', html);
+  }
+}
+showGradeStatistics();
+
+async function showFinalGradeStatistics(subjectCode) {
+  if (!subjectCode) {
+    return;
+  }
+  const statisticsDiv = document.getElementById('final_grade_container').getElementsByClassName('statistics')[0];
+  if (statisticsDiv) {
+    document.getElementById('final_grade_statistics_button').textContent = 'Show Final Grade Statistics';
+    statisticsDiv.remove();
+    return;
+  }
+  const url = `/api/statistics?subjectCode=${subjectCode}`;
+  const resp = await fetch(url);
+  const data = await resp.json();
+  if (resp.ok) {
+    const html = createStatistics(data);
+    document.getElementById('final_grade_container').insertAdjacentHTML('beforeend', html);
+    document.getElementById('final_grade_statistics_button').textContent = 'Hide Final Grade Statistics';
+  } else {
+    const html = `<div class="statistics">There was an error: ${data.error}</div>`;
+    document.getElementById('final_grade_container').insertAdjacentHTML('beforeend', html);
+  }
+}
+showFinalGradeStatistics();
+
+function updateSubjectDescription(subjectCode) {
+  if (!subjectCode) {
+    return;
+  }
+  const description = document.getElementById('subject_description_input').value;
+  const data = { description };
+  const url = `/api/subject_description/${subjectCode}`;
+  fetch(url, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data),
+  })
+    .then((resp) => {
+      return resp.json();
+    })
+    .then((resp) => {
+      if (resp.error) {
+        alert(resp.error);
+      }
+    })
+    .catch((error) => {
+      console.error(`Error: ${error}`);
+    });
+}
+updateSubjectDescription();
+
+function updateProblem(problemId) {
+  if (!problemId) {
+    return;
+  }
+  const url = `/api/problems/${problemId}`;
+  const shortDescription = document.getElementById(`short_description_${problemId}`).value;
+  const deadline = document.getElementById(`deadline_${problemId}`).value;
+  const data = { shortDescription, deadline };
+  fetch(url, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data),
+  })
+    .then((resp) => {
+      return resp.json();
+    })
+    .then((resp) => {
+      if (resp.error) {
+        let errorDiv = document.getElementById(problemId).getElementsByClassName('error')[0];
+        if (errorDiv) {
+          errorDiv.textContent = resp.error;
+        } else {
+          errorDiv = document.createElement('div');
+          errorDiv.className = 'error';
+          errorDiv.textContent = resp.error;
+          document.getElementById(problemId).appendChild(errorDiv);
+        }
+      }
+    })
+    .catch((error) => {
+      console.error(`Error: ${error}`);
+    });
+}
+updateProblem();

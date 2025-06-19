@@ -1,11 +1,20 @@
   <nav id="navbar">
     <ul id="menu">
       <li>
-        <a href="/newSubject">New Subject</a>
-      </li>
-      <li>
         <a href="/">All Subjects</a>
       </li>
+      <% if(role === 'teacher') { %>
+        <li>
+          <a href="/newSubject">New Subject</a>
+        </li>
+        <li>
+          <a href="/userList">All users</a>
+        </li>
+      <% } else if(role === 'student') { %>
+        <li>
+          <a href="/invites">Invites</a>
+        </li>
+      <% } %>
       <li id="login_logout">
         <% if(username === '') { %>
         <a href="/login" id="login_page">Login</a>

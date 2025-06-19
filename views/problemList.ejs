@@ -6,8 +6,21 @@
   <link rel="stylesheet" type="text/css" media="screen" href="../styles/style.css">
 </head>
 <body>
-  <%- include('menu', {username}) %>
+  <%- include('menu', {username, role}) %>
   <h1 id="subject_code_header"><%= subjectCode %></h1>
+  
+  <% if(isOwner) { %>
+  <div id="subject_description">
+    <label for="subject_description_input">Subject Description:</label>
+    <input type="text" name="subject_description_input" id="subject_description_input" value="<%= subjectDescription %>" required>
+    <button class="apply_changes_button" onclick="updateSubjectDescription('<%= subjectCode %>')">Update Description</button>
+  </div>
+  <div id="edit_options">
+    <a href="/subjects/<%= subjectCode %>/students" class="open_subject">Invite Students</a>
+    <a href="/subjects/<%= subjectCode %>/grades" class="open_subject">Manage Grades</a>
+  </div>
+  <% } %>
+  <hr>
   <div id="subject_list">
     <% 
     if(errorMessage) { %>
@@ -15,22 +28,45 @@
             <p><%= errorMessage %></p>
         </div>
     <%            
-    } else {
-    problems.forEach( problem => {
+    } else { %>
+    <h2 id="problems_header">Problems</h2>
+    <% problems.forEach( problem => {
         const date = new Date(problem.deadline)
         const shorterDateTime = `${date.toLocaleDateString()}` 
+        const year = date.getFullYear();
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day = date.getDate().toString().padStart(2, '0');
+        const formattedDateForInput = `${year}-${month}-${day}`;
         %>
     <div class="subject_container" id="<%= problem.id %>">
+        <% if (isOwner) { %>
+        <label for="short_description_<%= problem.id %>">Short Description:</label>
+        <input type="text" name="short_description_<%= problem.id %>" id="short_description_<%= problem.id %>" value="<%= problem.short_description %>">
+        <label for="deadline_<%= problem.id %>">Deadline:</label>
+        <input type="date" id="deadline_<%= problem.id %>" name="deadline_<%= problem.id %>" required value="<%= formattedDateForInput %>">
+        <p>Detailed description: <a href="../uploads/<%= problem.file_name %>"><%= problem.file_name %></a></p>
+        <button class="delete_button" onclick="deleteProblem('<%= problem.id %>')">Delete</button>
+        <button class="update_button" onclick="updateProblem('<%= problem.id %>')">Update</button>
+        <% } else { %>
         <h2><%= problem.short_description %></h2>
         <h3>Deadline: <%= shorterDateTime %></h3>
         <p>Detailed description: <a href="../uploads/<%= problem.file_name %>"><%= problem.file_name %></a></p>
-        <% if(isOwner) { %>
-        <button class="delete_button" onclick="deleteProblem('<%= problem.id %>')">Delete</button>
+        <% } %>
+        <% if (role === 'student') { %>
+          <h3>My grade: <%= problem.grade ?? '-' %></h3>
+          <p>Weight: <%= problem.weight %>%</p>
+          <button id="grade_statistics_<%= problem.id %>" onclick="showGradeStatistics('<%= problem.id %>')">Show Grade Statistics</button>
         <% } %>
     </div>
     <% }); 
     } %>
   </div>
+  <% if(role === 'student') { %>
+  <div id="final_grade_container">
+    <h2 id="final_grade_header">Final Grade: <%= grade ?? '-' %></h2>
+    <button id="final_grade_statistics_button" onclick="showFinalGradeStatistics('<%= subjectCode %>')">Show Final Grade Statistics</button>
+  </div>
+  <% } %>
   <% if (isOwner) { %>
   <div class="create_problem_container">
     <h1>Create a new problem</h1>

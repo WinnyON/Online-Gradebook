@@ -2,8 +2,9 @@ document.getElementById('create_user_form').addEventListener('submit', (e) => {
   e.preventDefault();
   const password = document.getElementById('password').value;
   const username = document.getElementById('username').value;
+  const fullName = document.getElementById('full_name').value;
 
-  if (!password || !username) {
+  if (!password || !username || !fullName) {
     alert('The fields cannot be empty!');
     return;
   }
@@ -11,6 +12,7 @@ document.getElementById('create_user_form').addEventListener('submit', (e) => {
   const data = {
     username,
     password,
+    fullName,
   };
 
   const url = '/api/register';

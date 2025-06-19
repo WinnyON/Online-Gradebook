@@ -32,7 +32,6 @@ function deleteSubject(id) {
           errorDiv.textContent = resp.error;
           document.getElementById(id).appendChild(errorDiv);
         }
-        // alert(resp.error);
       }
     })
     .catch((error) => {

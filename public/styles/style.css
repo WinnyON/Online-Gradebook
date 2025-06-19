@@ -135,3 +135,15 @@ h3 {
 #register_text {
     padding: 10px;
 }
+
+hr {
+    border: none;
+    border-top: 2px solid #7b7c7d;
+    width: 100%;
+    margin: 0px auto 10px auto;
+}
+
+#edit_options {
+    margin: 10px;
+    margin-bottom: 20px;
+}

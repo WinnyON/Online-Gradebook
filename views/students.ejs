@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online GradeBook</title>
+  <link rel="stylesheet" type="text/css" media="screen" href="../../styles/style.css">
+</head>
+<body>
+  <%- include('menu', {username, role}) %>
+   <% 
+    if(errorMessage) { %>
+        <div class="error">
+            <p><%= errorMessage %></p>
+        </div>
+    <% } else { %>
+     <h1 id="subject_code_header"><%= subjectCode %></h1> 
+    <% } %> 
+        
+  <div id="user_list">
+    <% if(!errorMessage) { %>
+    <div id="participants">
+      <h2 id="students_header">List of participants</h2>
+      <hr>
+      <% participants.forEach( student => { %>
+      <div class="subject_container" id="<%= student.username %>">
+          <span class="student_full_name"><%= student.full_name %></span>
+          <span class="student_username">(<%= student.username %>)</span>
+          <button class="remove_student_button" onclick="removeStudent('<%= student.username %>', '<%= subjectCode %>')">Remove From Subject</button>
+      </div>
+      <% }); %>
+    </div>
+    <div id="pending_invites">
+      <h2 id="students_header">Pending Invites</h2>
+      <hr>
+      <% pendingInvites.forEach( student => { %>
+      <div class="subject_container" id="<%= student.username %>">
+          <span class="student_full_name"><%= student.full_name %></span>
+          <span class="student_username">(<%= student.username %>)</span>
+          <button class="revoke_invite_button" onclick="revokeInvite('<%= student.username %>', '<%= subjectCode %>')">Revoke Invite</button>
+      </div>
+      <% }); %>
+    </div>
+    <div id="other_students">
+      <h2 id="students_header">List of other students</h2>
+      <hr>
+      <% students.forEach( student => { %>
+      <div class="subject_container" id="<%= student.username %>">
+          <span class="student_full_name"><%= student.full_name %></span>
+          <span class="student_username">(<%= student.username %>)</span>
+          <button class="invite_student_button" onclick="inviteStudent('<%= student.username %>', '<%= subjectCode %>')">Send Invite</button>
+      </div>
+      <% }); %>
+    </div>
+    <% } %>
+  </div>
+  <script src="../../scripts/userList.js"></script> 
+</body>
+</html>

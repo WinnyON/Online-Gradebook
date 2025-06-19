@@ -6,7 +6,7 @@
   <link rel="stylesheet" type="text/css" media="screen" href="styles/style.css">
 </head>
 <body>
-  <%- include('menu', {username}) %>
+  <%- include('menu', {username, role}) %>
   <h1>Create a new subject</h1>
   <% 
     if(errorMessage) { %>
@@ -24,14 +24,6 @@
         <label for="subject_description">Subject description:</label>
         <textarea id="subject_description" name="subject_description" rows="4" required></textarea>
     </div>
-    <!-- <div id="form_group">
-        <label for="subject_user">User:</label>
-        <select id="subject_user_select">
-            <% users.forEach(user => { %>
-                <option value="<%=user.username%>"><%= user.username %></option>
-            <% }); %>
-        </select>
-    </div> -->
     <button type="submit">Create Subject</button>
 </form>
 <% } %>

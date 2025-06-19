@@ -1,5 +1,5 @@
 {
-    "watch": ["src/app.js"],
+    "watch": ["src/app.js", "src/api.js", "src/routes.js"],
     "ignore": ["data/*", "uploads/*"],
     "delay": "1000",
     "ext": "js,json"

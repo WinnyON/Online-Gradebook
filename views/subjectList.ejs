@@ -6,8 +6,12 @@
   <link rel="stylesheet" type="text/css" media="screen" href="styles/style.css">
 </head>
 <body>
-  <%- include('menu', {username}) %>
+  <%- include('menu', {username, role}) %>
+  <% if(role === 'student'){ %>
+  <h1>My subjects</h1>
+  <% } else {%>
   <h1>List of subjects</h1>
+  <% } %>
   <div class="subject_list">
     <% 
     if(errorMessage) { %>

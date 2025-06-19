@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online GradeBook</title>
+  <link rel="stylesheet" type="text/css" media="screen" href="/styles/style.css">
+</head>
+<body>
+  <%- include('menu', {username, role}) %>
+   <% 
+    if(errorMessage) { %>
+        <div class="error">
+            <p><%= errorMessage %></p>
+        </div>
+    <% } else { %>
+     <h1 id="subject_code_header">Subject: <%= subjectCode %></h1> 
+     <h2 id="problems_header">Problem: <%= problem.short_description %></h2>
+     <hr>
+    <% } 
+    
+  if(!errorMessage) { %>
+    <div class="problem_container" id="<%= problem.id %>">
+        <div class="problem_weight">
+            <label for="weight">Weight(%):</label>
+            <input type="number" id="weight" name="weight" min="0" max="100" value="<%= problem.weight %>">
+        </div>
+        <hr>
+        <h3>
+            Student Grades
+        </h3>
+        <div class="student_grades_container">
+            <% grades.forEach(student => { %>
+                <div class="student_grade_item">
+                    <span class="student_name"><%= student.full_name %> (<%= student.username %>)</span>
+                    <input type="number" class="student_grade_input" id="<%= student.username %>" value="<%= student.grade %>" min="0" max="10">
+                </div>
+            <% }); %>
+        </div>
+        <button class="apply_changes_button" onclick="applyChanges('<%= problem.id %>')">Apply Changes</button>
+    </div>
+  <% } %>
+  <script src="/scripts/problemGrades.js"></script> 
+</body>
+</html>
