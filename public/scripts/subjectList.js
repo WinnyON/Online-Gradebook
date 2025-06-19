@@ -2,18 +2,11 @@ function deleteSubject(id) {
   if (!id) {
     return;
   }
-  const data = {
-    code: id,
-  };
 
-  const url = '/api/delete_subject';
+  const url = `/api/subjects/${id}`;
 
   fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data),
+    method: 'DELETE',
   })
     .then((resp) => {
       if (resp.ok) {
@@ -45,7 +38,7 @@ function getDescription(id) {
   if (!id) {
     return;
   }
-  const url = `/api/subject_description/${id}`;
+  const url = `/api/subjects/${id}/description`;
 
   fetch(url)
     .then(async (resp) => {

@@ -24,10 +24,9 @@ router.post('/teachers', async (req, res) => {
   }
 });
 
-// subjects/subjectCode/invite
-router.post('/inviteStudent', async (req, res) => {
+router.post('/subjects/:subjectCode/invite', async (req, res) => {
   const username = req.body.username;
-  const subjectCode = req.body.subjectCode;
+  const subjectCode = req.params.subjectCode;
   if (!username || !subjectCode) {
     return res.status(400).json({ error: 'You need to provide a username and a subject code' });
   }
@@ -56,11 +55,9 @@ router.post('/inviteStudent', async (req, res) => {
   }
 });
 
-// delete
-// subjects/subjc/invite
-router.post('/revokeInvite', async (req, res) => {
+router.delete('/subjects/:subjectCode/invite', async (req, res) => {
   const username = req.body.username;
-  const subjectCode = req.body.subjectCode;
+  const subjectCode = req.params.subjectCode;
   if (!username || !subjectCode) {
     return res.status(400).json({ error: 'You need to provide a username and a subject code' });
   }
@@ -85,11 +82,9 @@ router.post('/revokeInvite', async (req, res) => {
   }
 });
 
-// subjects/sc/students
-// delete
-router.post('/removeStudent', async (req, res) => {
+router.delete('/subjects/:subjectCode/students', async (req, res) => {
   const username = req.body.username;
-  const subjectCode = req.body.subjectCode;
+  const subjectCode = req.params.subjectCode;
   if (!username || !subjectCode) {
     return res.status(400).json({ error: 'You need to provide a username and a subject code' });
   }
@@ -110,6 +105,10 @@ router.post('/removeStudent', async (req, res) => {
     }
     const studentId = await db.getUserIdByUsername(username);
     await db.removeStudentFromSubject(studentId[0][0].id, subjectCode);
+    const problems = await db.getStudentProblems(subjectCode, studentId);
+    problems[0].forEach(async (problem) => {
+      await db.removeStudentGrade(studentId, problem.id);
+    });
     console.log(`Student ${username} was removed from ${subjectCode} subject`);
     return res.status(200).json({});
   } catch (err) {
@@ -118,9 +117,9 @@ router.post('/removeStudent', async (req, res) => {
   }
 });
 
-// subjects/sc/studentInvites
-router.post('/invites', async (req, res) => {
-  const { subjectCode, response } = req.body;
+router.post('/subjects/:subjectCode/students', async (req, res) => {
+  const response = req.body.response;
+  const subjectCode = req.params.subjectCode;
   if (!subjectCode) {
     return res.status(400).json({ error: 'Subject code cannot be empty!' });
   }

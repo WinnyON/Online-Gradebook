@@ -46,9 +46,8 @@ function inviteStudent(username, subjectCode) {
   }
   const data = {
     username,
-    subjectCode,
   };
-  const url = '/api/inviteStudent';
+  const url = `/api/subjects/${subjectCode}/invite`;
   fetch(url, {
     method: 'POST',
     headers: {
@@ -59,10 +58,6 @@ function inviteStudent(username, subjectCode) {
     .then((resp) => {
       if (resp.ok) {
         const studentDiv = document.getElementById(username);
-        // studentDiv.getElementsByClassName('invite_student_button')[0].remove();
-        // const pendingSpan = document.createElement('span');
-        // pendingSpan.innerText = 'Pending invite...';
-        // document.getElementById(username).appendChild(pendingSpan);
         const fullName = studentDiv.getElementsByClassName('student_full_name')[0].textContent;
         studentDiv.remove();
         const divHtml = `<div class="subject_container" id="${username}">
@@ -99,11 +94,10 @@ function revokeInvite(username, subjectCode) {
   }
   const data = {
     username,
-    subjectCode,
   };
-  const url = '/api/revokeInvite';
+  const url = `/api/subjects/${subjectCode}/invite`;
   fetch(url, {
-    method: 'POST',
+    method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -148,11 +142,10 @@ function removeStudent(username, subjectCode) {
   }
   const data = {
     username,
-    subjectCode,
   };
-  const url = '/api/removeStudent';
+  const url = `/api/subjects/${subjectCode}/students`;
   fetch(url, {
-    method: 'POST',
+    method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
     },

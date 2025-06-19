@@ -42,6 +42,11 @@ function getStudentProblems(subjectCode, studentId) {
   return pool.query(queryString, [subjectCode, studentId]);
 }
 
+function removeStudentGrade(studentId, problemId) {
+  const queryString = 'DELETE FROM grades WHERE student_id=?, problem_id=?';
+  return pool.query(queryString, [studentId, problemId]);
+}
+
 function getSubjectDescription(subjectCode) {
   const queryString = 'SELECT description FROM subjects WHERE id=?';
   return pool.query(queryString, [subjectCode]);
@@ -312,4 +317,5 @@ export {
   closeSubject,
   isSubjectClosed,
   updateProblem,
+  removeStudentGrade,
 };

@@ -11,11 +11,10 @@ function applyChanges(problemId) {
     studentGrades.push({ username, grade });
   });
   const data = {
-    problemId,
     weight,
     studentGrades,
   };
-  const url = '/api/problemGrades';
+  const url = `/api/problems/${problemId}/grades`;
   fetch(url, {
     method: 'POST',
     headers: {

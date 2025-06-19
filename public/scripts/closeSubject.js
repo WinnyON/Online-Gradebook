@@ -2,16 +2,9 @@ function closeSubject(subjectCode) {
   if (!subjectCode) {
     return;
   }
-  const data = {
-    subjectCode,
-  };
-  const url = '/api/closeSubject';
+  const url = `/api/subjects/${subjectCode}/close`;
   fetch(url, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data),
   })
     .then((resp) => {
       if (resp.ok) {

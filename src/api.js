@@ -47,8 +47,7 @@ function deleteFile(fileName) {
   });
 }
 
-// subjects/subjectCode/description
-router.get('/subject_description/:subjectCode', async (req, res) => {
+router.get('/subjects/:subjectCode/description', async (req, res) => {
   const subjectCode = req.params.subjectCode;
   if (!subjectCode) {
     res.status(404).json({ error: "Subject code doesn't exist!" });
@@ -63,8 +62,7 @@ router.get('/subject_description/:subjectCode', async (req, res) => {
   }
 });
 
-// subjects/subjectCode
-router.put('/subject_description/:subjectCode', async (req, res) => {
+router.put('/subjects/:subjectCode', async (req, res) => {
   const subjectCode = req.params.subjectCode;
   const description = req.body.description;
   if (!subjectCode || !description) {
@@ -120,14 +118,12 @@ router.post('/subjects', async (req, res) => {
   }
 });
 
-// subjects/subjectCode
-// router.delete
-router.post('/delete_subject', async (req, res) => {
+router.delete('/subjects/:subjectCode', async (req, res) => {
   if (!req.user) {
     return res.status(401).json({ error: 'You need to log in first to delete a subject' });
   }
   const userId = req.user.id;
-  const code = req.body.code;
+  const code = req.params.subjectCode;
   if (!code) {
     return res.status(400).json({ error: 'Subject code cannot be empty' });
   }
@@ -261,9 +257,9 @@ router.post('/problems', multerUpload.single('problemDescription'), async (req, 
   }
 });
 
-// problems/problemId/grades
-router.post('/problemGrades', async (req, res) => {
-  const { problemId, weight, studentGrades } = req.body;
+router.post('/problems/:problemId/grades', async (req, res) => {
+  const { weight, studentGrades } = req.body;
+  const problemId = req.params.problemId;
   if (!problemId || !weight || !studentGrades) {
     return res.status(400).json({ error: 'Problem id, weight or student grade list is empty!' });
   }
@@ -298,7 +294,6 @@ router.post('/problemGrades', async (req, res) => {
   }
 });
 
-// problems/problemId/statistics
 router.get('/statistics', async (req, res) => {
   const problemId = req.query.problemId;
   const subjectCode = req.query.subjectCode;
@@ -331,9 +326,8 @@ router.get('/statistics', async (req, res) => {
   }
 });
 
-// subjects/subjectCode/close
-router.post('/closeSubject', async (req, res) => {
-  const subjectCode = req.body.subjectCode;
+router.post('/subjects/:subjectCode/close', async (req, res) => {
+  const subjectCode = req.params.subjectCode;
   if (!subjectCode) {
     return res.status(400).json({ error: 'You need to provide a subject code' });
   }

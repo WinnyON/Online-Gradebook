@@ -1,14 +1,20 @@
 function getHTML(problem) {
   const date = new Date(problem.problemDeadline);
-  const shorterDate = `${date.toLocaleDateString()}`;
+  const year = date.getFullYear();
+  const month = (date.getMonth() + 1).toString().padStart(2, '0');
+  const day = date.getDate().toString().padStart(2, '0');
+  const formattedDateForInput = `${year}-${month}-${day}`;
   return `
-    <div class="subject_container" id="${problem.id}">
-        <h2>${problem.problemShortDescription}</h2>
-        <h3>Deadline: ${shorterDate}</h3>
+      <div class="subject_container" id="${problem.id}">
+        <label for="short_description_${problem.id}">Short Description:</label>
+        <input type="text" name="short_description_${problem.id}" id="short_description_${problem.id}" value="${problem.problemShortDescription}">
+        <label for="deadline_${problem.id}">Deadline:</label>
+        <input type="date" id="deadline_${problem.id}" name="deadline_${problem.id}" required value="${formattedDateForInput}">
         <p>Detailed description: <a href="../uploads/${problem.problemDescription}">${problem.problemDescription}</a></p>
         <button class="delete_button" onclick="deleteProblem('${problem.id}')">Delete</button>
-    </div>
-`;
+        <button class="update_button" onclick="updateProblem('${problem.id}')">Update</button>
+      </div>
+        `;
 }
 
 const createProblemForm = document.getElementById('create_problem_form');
@@ -30,7 +36,6 @@ if (createProblemForm) {
     data.append('deadline', problemDeadline);
     const url = '/api/problems';
     try {
-      // console.log(data);
       const resp = await fetch(url, {
         method: 'POST',
         body: data,
@@ -153,7 +158,7 @@ function updateSubjectDescription(subjectCode) {
   }
   const description = document.getElementById('subject_description_input').value;
   const data = { description };
-  const url = `/api/subject_description/${subjectCode}`;
+  const url = `/api/subjects/${subjectCode}`;
   fetch(url, {
     method: 'PUT',
     headers: {

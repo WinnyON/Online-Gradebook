@@ -3,10 +3,9 @@ function handleInvite(subjectCode, response) {
     return;
   }
   const data = {
-    subjectCode,
     response,
   };
-  const url = '/api/invites';
+  const url = `/api/subjects/${subjectCode}/students`;
   fetch(url, {
     method: 'POST',
     headers: {
