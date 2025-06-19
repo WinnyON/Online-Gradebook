@@ -23,7 +23,6 @@ document.getElementById('create_subject_form').addEventListener('submit', (e) =>
   })
     .then((resp) => {
       if (resp.ok) {
-        alert('Subject created successfully!');
         document.getElementById('create_subject_form').reset();
         window.location.href = '/';
       }
