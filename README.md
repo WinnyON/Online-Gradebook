@@ -1,4 +1,4 @@
-# Webprogramozás laborfeladatok
+# Web development exercises and project
 
 Set up mysql database with setup.sql
 
